@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1146,8 +1146,8 @@
       </div>
       <div class="modal-body">
         <div class="stack-item">
-          <div class="stack-repo">Blender 5.2 LTS (Apple M3 Metal Cycles) + Poly Haven CC0 HDRI</div>
-          <div class="stack-desc" data-i18n="stackCsg">Headless Blender Cycles GPU bakes 1K tangent-space Normal & Roughness maps (1680D ballistic basket-weave nylon & directional brushed anodized 6061 aluminum) and exports CNC-beveled UV-mapped GLB hero meshes, paired with Poly Haven CC0 studio softbox HDRIs & photographic leather/rubber PBR textures.</div>
+          <div class="stack-repo">img2threejs/img2threejs (v2.5.0 · Apache-2.0) + Blender 5.2 LTS</div>
+          <div class="stack-desc" data-i18n="stackCsg">Applies img2threejs material-reference.json physical priors, S-3 sheen energy compensation, and 4-channel independent PBR maps (Albedo + Normal + Roughness + Vertex-Baked Cavity AO) baked in headless Blender 5.2 Cycles Metal GPU with 10 CNC-beveled GLB hero parts.</div>
         </div>
         <div class="stack-item">
           <div class="stack-repo">mrdoob/three.js (v0.172.0 ESM · AgX + RGBELoader + GLTFLoader)</div>
@@ -1462,9 +1462,9 @@
     ];
 
     const COLORWAYS = {
-      obsidian: { name: 'Obsidian Black', hex: 0x11141a, trim: 0x0b0d11, roughness: 0.92 },
-      olive:    { name: 'Alpine Olive',   hex: 0x384534, trim: 0x242d22, roughness: 0.90 },
-      khaki:    { name: 'Desert Khaki',   hex: 0x937f65, trim: 0x655542, roughness: 0.90 }
+      obsidian: { name: 'Obsidian Black', hex: 0x15171c, trim: 0x0d0f13, roughness: 1.0 },
+      olive:    { name: 'Alpine Olive',   hex: 0x3b4936, trim: 0x242d21, roughness: 1.0 },
+      khaki:    { name: 'Desert Khaki',   hex: 0x947f65, trim: 0x62523f, roughness: 1.0 }
     };
 
     // =========================================================================
@@ -1472,7 +1472,7 @@
     // =========================================================================
     const state = {
       lang: 'en',
-      theme: 'light',
+      theme: 'dark',
       colorway: 'obsidian',
       explode: 0,
       targetExplode: 0,
@@ -1677,22 +1677,34 @@
       c.height = size;
       const ctx = c.getContext('2d');
 
-      const bg = isDark ? '#11151d' : '#e8edf3';
-      const gridMinor = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(15,23,42,0.055)';
-      const gridMajor = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.11)';
-      const ringColor = isDark ? 'rgba(255,255,255,0.13)' : 'rgba(15,23,42,0.13)';
-      const textCol = isDark ? 'rgba(226,232,240,0.58)' : 'rgba(15,23,42,0.52)';
+      const bg = isDark ? '#13171b' : '#e8edf3';
+      const gridMinor = isDark ? 'rgba(255,255,255,0.018)' : 'rgba(15,23,42,0.055)';
+      const gridMajor = isDark ? 'rgba(255,255,255,0.042)' : 'rgba(15,23,42,0.11)';
+      const ringColor = isDark ? 'rgba(255,255,255,0.075)' : 'rgba(15,23,42,0.13)';
+      const textCol = isDark ? 'rgba(226,232,240,0.34)' : 'rgba(15,23,42,0.52)';
       const accent = '#FF5500';
 
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, size, size);
 
-      // Radial studio vignette
-      const rad = ctx.createRadialGradient(size/2, size/2, size*0.08, size/2, size/2, size*0.5);
-      rad.addColorStop(0, isDark ? 'rgba(36, 44, 60, 0.35)' : 'rgba(255, 255, 255, 0.55)');
+      // Photographic studio spotlight cyclorama pool calibrated to gt3-4wd-black.jpg (#2a2d32 -> #13171b)
+      const rad = ctx.createRadialGradient(size/2, size/2, size*0.04, size/2, size/2, size*0.48);
+      rad.addColorStop(0, isDark ? 'rgba(56, 61, 68, 0.44)' : 'rgba(255, 255, 255, 0.55)');
+      rad.addColorStop(0.55, isDark ? 'rgba(34, 38, 44, 0.22)' : 'rgba(255, 255, 255, 0.22)');
       rad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = rad;
       ctx.fillRect(0, 0, size, size);
+
+      // Subtle matte studio concrete micro-mottle for Dark Studio realism
+      if (isDark) {
+        for (let i = 0; i < 6500; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const a = 0.015 + Math.random() * 0.025;
+          ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * 1.4})`;
+          ctx.fillRect(x, y, 2 + Math.random() * 5, 2 + Math.random() * 5);
+        }
+      }
 
       // Grid (covers 4.0m x 4.0m -> 512px = 1m, 51.2px = 0.1m)
       const stepMinor = 64; // 0.125m
@@ -1933,68 +1945,75 @@
     }
 
     const pbr = {
-      ballisticNor: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_nor_gl.png', 4.2, 4.2),
-      ballisticRgh: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_rough.png', 4.2, 4.2),
+      ballisticAlb: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_albedo.png', 3.4, 3.4, true),
+      ballisticNor: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_nor_gl.png', 4.4, 4.4),
+      ballisticRgh: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_rough.png', 4.4, 4.4),
+      orangeAlb:    loadPbrMap('./korva-3d-assets/textures/anodized_orange_albedo.png', 2.2, 2.2, true),
+      cncObsAlb:    loadPbrMap('./korva-3d-assets/textures/cnc_obsidian_albedo.png', 2.4, 2.4, true),
       cncNor:       loadPbrMap('./korva-3d-assets/textures/cnc_anodized_nor_gl.png', 2.4, 2.4),
       cncRgh:       loadPbrMap('./korva-3d-assets/textures/cnc_anodized_rough.png', 2.4, 2.4),
       metalNor:     loadPbrMap('./korva-3d-assets/textures/metal_plate_nor_gl.jpg', 2.4, 2.4),
       metalRgh:     loadPbrMap('./korva-3d-assets/textures/metal_plate_rough.jpg', 2.4, 2.4),
       leatherNor:   loadPbrMap('./korva-3d-assets/textures/seat_leather_nor_gl.jpg', 2.4, 2.4),
       leatherRgh:   loadPbrMap('./korva-3d-assets/textures/seat_leather_rough.jpg', 2.4, 2.4),
-      rubberNor:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_nor_gl.jpg', 2.5, 2.5),
-      rubberRgh:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_rough.jpg', 2.5, 2.5)
+      rubberAlb:    loadPbrMap('./korva-3d-assets/textures/atv_rubber_albedo.png', 2.6, 2.6, true),
+      rubberNor:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_nor_gl.jpg', 2.6, 2.6),
+      rubberRgh:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_rough.jpg', 2.6, 2.6)
     };
 
     const mats = {
       cncDarkAlu: new THREE.MeshPhysicalMaterial({
-        color: 0x16191f,
-        metalness: 0.80,
-        roughness: 1.05,
-        clearcoat: 0.22,
-        clearcoatRoughness: 0.34,
+        color: 0x4e545e,
+        map: pbr.cncObsAlb,
+        metalness: 0.84,
+        roughness: 1.02,
+        clearcoat: 0.28,
+        clearcoatRoughness: 0.26,
         normalMap: pbr.metalNor,
-        normalScale: new THREE.Vector2(0.28, 0.28),
+        normalScale: new THREE.Vector2(0.22, 0.22),
         roughnessMap: pbr.cncRgh
       }),
       cncSlateAlu: new THREE.MeshPhysicalMaterial({
-        color: 0x252a33,
-        metalness: 0.78,
+        color: 0x626a76,
+        map: pbr.cncObsAlb,
+        metalness: 0.82,
         roughness: 1.0,
-        clearcoat: 0.18,
-        clearcoatRoughness: 0.32,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.28,
         normalMap: pbr.cncNor,
-        normalScale: new THREE.Vector2(0.32, 0.32),
+        normalScale: new THREE.Vector2(0.28, 0.28),
         roughnessMap: pbr.cncRgh
       }),
       carbonSteel: new THREE.MeshPhysicalMaterial({
-        color: 0x14171c,
-        metalness: 0.72,
-        roughness: 0.92,
+        color: 0x12151a,
+        metalness: 0.74,
+        roughness: 0.88,
         normalMap: pbr.metalNor,
-        normalScale: new THREE.Vector2(0.24, 0.24),
+        normalScale: new THREE.Vector2(0.22, 0.22),
         roughnessMap: pbr.metalRgh
       }),
       orangeAnodized: new THREE.MeshPhysicalMaterial({
-        color: 0xd9440c,
-        metalness: 0.78,
-        roughness: 1.05,
-        anisotropy: 0.38,
-        clearcoat: 0.42,
-        clearcoatRoughness: 0.22,
+        color: 0xf24b0a,
+        map: pbr.orangeAlb,
+        metalness: 0.84,
+        roughness: 0.96,
+        anisotropy: 0.55,
+        clearcoat: 0.38,
+        clearcoatRoughness: 0.18,
         normalMap: pbr.cncNor,
-        normalScale: new THREE.Vector2(0.32, 0.32),
+        normalScale: new THREE.Vector2(0.26, 0.26),
         roughnessMap: pbr.cncRgh
       }),
       orangeSpring: new THREE.MeshPhysicalMaterial({
-        color: 0xdf4a0e,
-        metalness: 0.52,
-        roughness: 0.20,
-        clearcoat: 0.85,
+        color: 0xe64608,
+        metalness: 0.46,
+        roughness: 0.22,
+        clearcoat: 0.84,
         clearcoatRoughness: 0.11
       }),
       stainless: new THREE.MeshStandardMaterial({
-        color: 0xd5dce6,
-        metalness: 0.94,
+        color: 0xd8dfe8,
+        metalness: 0.95,
         roughness: 0.20
       }),
       chromePiston: new THREE.MeshStandardMaterial({
@@ -2003,52 +2022,55 @@
         roughness: 0.05
       }),
       nylonBushing: new THREE.MeshStandardMaterial({
-        color: 0x121419,
+        color: 0x101216,
         metalness: 0.05,
-        roughness: 0.82
+        roughness: 0.84
       }),
       tpuArmor: new THREE.MeshStandardMaterial({
-        color: 0x16191f,
+        color: 0x14171c,
         metalness: 0.06,
-        roughness: 0.74
+        roughness: 0.76
       }),
       seatPad: new THREE.MeshPhysicalMaterial({
         color: 0x13161c,
         metalness: 0.02,
-        roughness: 0.90,
-        clearcoat: 0.0,
-        sheen: 0.16,
-        sheenRoughness: 0.88,
-        sheenColor: new THREE.Color(0x222730),
+        roughness: 0.88,
+        clearcoat: 0.03,
+        clearcoatRoughness: 0.58,
+        sheen: 0.18,
+        sheenRoughness: 0.86,
+        sheenColor: new THREE.Color(0x232933),
         normalMap: pbr.leatherNor,
         normalScale: new THREE.Vector2(0.65, 0.65)
       }),
       basketFabric: new THREE.MeshPhysicalMaterial({
         color: COLORWAYS.obsidian.hex,
-        metalness: 0.02,
+        map: pbr.ballisticAlb,
+        metalness: 0.0,
         roughness: 1.0,
-        sheen: 0.28,
-        sheenRoughness: 0.84,
-        sheenColor: new THREE.Color(0x252c36),
+        sheen: 0.42,
+        sheenRoughness: 0.80,
+        sheenColor: new THREE.Color(0x2e3540),
         normalMap: pbr.ballisticNor,
-        normalScale: new THREE.Vector2(0.75, 0.75),
+        normalScale: new THREE.Vector2(0.85, 0.85),
         roughnessMap: pbr.ballisticRgh,
         side: THREE.DoubleSide
       }),
       basketTrim: new THREE.MeshStandardMaterial({
         color: COLORWAYS.obsidian.trim,
         metalness: 0.05,
-        roughness: 0.82
+        roughness: 0.84
       }),
       tireRubber: new THREE.MeshPhysicalMaterial({
-        color: 0x16191e,
+        color: 0x4c5058,
+        map: pbr.rubberAlb,
         metalness: 0.04,
-        roughness: 1.0,
+        roughness: 0.88,
         sheen: 0.14,
-        sheenRoughness: 0.92,
-        sheenColor: new THREE.Color(0x2a2f36),
+        sheenRoughness: 0.86,
+        sheenColor: new THREE.Color(0x2d323a),
         normalMap: pbr.rubberNor,
-        normalScale: new THREE.Vector2(0.70, 0.70),
+        normalScale: new THREE.Vector2(0.72, 0.72),
         roughnessMap: pbr.rubberRgh
       }),
       gripRubber: new THREE.MeshStandardMaterial({
@@ -2258,6 +2280,7 @@
     const wheelSpinners = []; // Rotating wheel + rim + rotor groups
     const suspensionCorners = []; // Subtle travel articulation in Drive Spin mode
     const heroSwaps = []; // Registry to upgrade primitive fallback meshes with Blender 5.2 beveled GLB hero parts
+    const colorwayFabricMats = [mats.basketFabric]; // Keeps vertex-AO cloned fabric materials synced on colorway swap
 
     function createAssembly(id, explodeVec, pinBasePos) {
       const group = new THREE.Group();
@@ -2291,13 +2314,18 @@
       const cornerPostGeo = new THREE.BoxGeometry(0.026, upperY - lowerY + 0.028, 0.026);
       const gussetPlateGeo = new THREE.BoxGeometry(0.010, 0.062, 0.062);
 
-      // Front & Rear Horizontal Perimeter End Bars (Top & Bottom, satin matte obsidian)
+      // Front & Rear Horizontal Perimeter End Bars (Top & Bottom, upgraded by Blender CNC-beveled Hero_CNC_Rail_End)
       for (const endZ of [-0.42, 0.42]) {
         for (const barY of [lowerY, upperY]) {
           const endBar = new THREE.Mesh(squareTubeEndGeo, mats.cncDarkAlu);
           endBar.position.set(0, barY, endZ);
           tagMesh(endBar, 'chassis', { addEdges: true });
           g.add(endBar);
+          heroSwaps.push({
+            parent: g, oldMeshes: [endBar], heroName: 'Hero_CNC_Rail_End',
+            mat: mats.cncDarkAlu, pos: endBar.position.clone(), rot: new THREE.Euler(0, 0, 0),
+            partId: 'chassis', opts: { addEdges: true }
+          });
         }
       }
 
@@ -2309,23 +2337,38 @@
       const xBarGeo = new THREE.BoxGeometry(0.013, 0.026, xDiagLen);
 
       for (const side of [-1, 1]) {
-        // Satin Black Lower & Upper Longitudinal Perimeter Square Rails
+        // Satin Black Lower & Upper Longitudinal Perimeter Square Rails (CNC-beveled Hero_CNC_Rail_Side)
         const lowerRail = new THREE.Mesh(squareTubeSideGeo, mats.cncDarkAlu);
         lowerRail.position.set(side * sideX, lowerY, 0.0);
         tagMesh(lowerRail, 'chassis', { addEdges: true });
         g.add(lowerRail);
+        heroSwaps.push({
+          parent: g, oldMeshes: [lowerRail], heroName: 'Hero_CNC_Rail_Side',
+          mat: mats.cncDarkAlu, pos: lowerRail.position.clone(), rot: new THREE.Euler(0, 0, 0),
+          partId: 'chassis', opts: { addEdges: true }
+        });
 
         const upperRail = new THREE.Mesh(squareTubeSideGeo, mats.cncDarkAlu);
         upperRail.position.set(side * sideX, upperY, 0.0);
         tagMesh(upperRail, 'chassis', { addEdges: true });
         g.add(upperRail);
+        heroSwaps.push({
+          parent: g, oldMeshes: [upperRail], heroName: 'Hero_CNC_Rail_Side',
+          mat: mats.cncDarkAlu, pos: upperRail.position.clone(), rot: new THREE.Euler(0, 0, 0),
+          partId: 'chassis', opts: { addEdges: true }
+        });
 
-        // Front & Rear Vertical Corner Square Stanchions + Riveted Gusset Plates
+        // Front & Rear Vertical Corner Square Stanchions + Riveted Gusset Plates (CNC-beveled Hero_CNC_Post & Hero_CNC_Gusset)
         for (const zPos of [-0.42, 0.42]) {
           const post = new THREE.Mesh(cornerPostGeo, mats.cncDarkAlu);
           post.position.set(side * sideX, midY, zPos);
           tagMesh(post, 'chassis', { addEdges: true });
           g.add(post);
+          heroSwaps.push({
+            parent: g, oldMeshes: [post], heroName: 'Hero_CNC_Post',
+            mat: mats.cncDarkAlu, pos: post.position.clone(), rot: new THREE.Euler(0, 0, 0),
+            partId: 'chassis', opts: { addEdges: true }
+          });
 
           // Upper & Lower CNC Corner Gusset Brackets with Visible Hex Rivets
           for (const gy of [lowerY + 0.014, upperY - 0.014]) {
@@ -2334,6 +2377,11 @@
             gusset.position.set(side * (sideX + 0.012), gy, gz);
             tagMesh(gusset, 'chassis', { addEdges: true });
             g.add(gusset);
+            heroSwaps.push({
+              parent: g, oldMeshes: [gusset], heroName: 'Hero_CNC_Gusset',
+              mat: mats.cncSlateAlu, pos: gusset.position.clone(), rot: new THREE.Euler(0, 0, 0),
+              partId: 'chassis', opts: { addEdges: true }
+            });
 
             // 3 Recessed Hex Socket Rivets per Corner Gusset
             const rOffs = [
@@ -3324,7 +3372,15 @@
           });
         }
 
-        const heroMesh = new THREE.Mesh(geo, swap.mat);
+        // Clone material with vertexColors=true when Blender Vertex-Baked Cavity AO (COLOR_0) is present
+        let useMat = swap.mat;
+        if (geo.attributes && geo.attributes.color) {
+          useMat = swap.mat.clone();
+          useMat.vertexColors = true;
+          if (swap.mat === mats.basketFabric) colorwayFabricMats.push(useMat);
+        }
+
+        const heroMesh = new THREE.Mesh(geo, useMat);
         heroMesh.position.copy(swap.pos);
         heroMesh.rotation.copy(swap.rot);
         tagMesh(heroMesh, swap.partId, swap.opts);
@@ -3549,8 +3605,10 @@
       const cw = COLORWAYS[key];
       if (!cw) return;
       state.colorway = key;
-      mats.basketFabric.color.setHex(cw.hex);
-      mats.basketFabric.roughness = mats.basketFabric.roughnessMap ? 1.0 : cw.roughness;
+      for (const fm of colorwayFabricMats) {
+        fm.color.setHex(cw.hex);
+        fm.roughness = fm.roughnessMap ? 1.0 : cw.roughness;
+      }
       mats.basketTrim.color.setHex(cw.trim);
       document.querySelectorAll('.swatch-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.colorway === key);
@@ -3561,20 +3619,21 @@
       state.theme = mode;
       const isDark = mode === 'dark';
       document.documentElement.setAttribute('data-theme', mode);
-      const bgHex = isDark ? 0x0d1016 : 0xedf1f5;
+      const bgHex = isDark ? 0x13171b : 0xedf1f5;
       scene.background.setHex(bgHex);
       scene.fog.color.setHex(bgHex);
       floorMat.map = isDark ? floorTexDark : floorTexLight;
       floorMat.needsUpdate = true;
-      outerFloorMat.color.setHex(isDark ? 0x11151d : 0xe8edf3);
+      outerFloorMat.color.setHex(isDark ? 0x13171b : 0xe8edf3);
       scene.environment = isDark ? (envDarkTex || fallbackEnvRT.texture) : (envBrightTex || fallbackEnvRT.texture);
-      scene.environmentIntensity = isDark ? 0.92 : 1.12;
-      renderer.toneMappingExposure = isDark ? 1.18 : 1.08;
-      hemiLight.color.setHex(isDark ? 0x3b4860 : 0xf8fbff);
-      hemiLight.groundColor.setHex(isDark ? 0x11151e : 0xcad3df);
-      hemiLight.intensity = isDark ? 0.45 : 0.55;
-      keyLight.intensity = isDark ? 2.25 : 1.95;
-      rimLight.intensity = isDark ? 1.55 : 1.15;
+      scene.environmentIntensity = isDark ? 0.82 : 1.06;
+      renderer.toneMappingExposure = isDark ? 1.04 : 1.08;
+      hemiLight.color.setHex(isDark ? 0x455060 : 0xf8fbff);
+      hemiLight.groundColor.setHex(isDark ? 0x101318 : 0xcad3df);
+      hemiLight.intensity = isDark ? 0.24 : 0.52;
+      keyLight.intensity = isDark ? 2.35 : 1.95;
+      rimLight.intensity = isDark ? 1.65 : 1.15;
+      fillLight.intensity = isDark ? 0.32 : 0.45;
       mats.ledLens.emissiveIntensity = isDark ? 2.8 : 1.4;
       cadEdgeMat.color.setHex(isDark ? 0x38bdf8 : 0x0f172a);
       cadEdgeMat.opacity = isDark ? 0.48 : 0.36;
@@ -3835,9 +3894,11 @@
       updateProjectedPins();
     }
 
-    // Initialize UI & Start Render Loop
+    // Initialize UI & Start Render Loop (default Dark Studio matching gt3-4wd-black.jpg; ?theme=light overrides)
     buildHudElements();
     applyTranslations();
+    const urlTheme = new URLSearchParams(window.location.search).get('theme');
+    setTheme(urlTheme === 'light' ? 'light' : 'dark');
     requestAnimationFrame(animate);
 
     // Dismiss Loader cleanly after first rendered frame
