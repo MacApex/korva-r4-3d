@@ -945,8 +945,72 @@
       font-weight: 700;
     }
 
+    /* Compact Material Close-Up Preset Bar */
+    .material-bar {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      border-radius: 12px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mat-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 4px 0 3px;
+      white-space: nowrap;
+    }
+
+    .mat-btn {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .mat-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--bg-hover);
+    }
+
+    .mat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(255, 85, 0, 0.30);
+    }
+
+    .mat-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
     @media (max-width: 1120px) {
       .dim-pill { display: none; }
+      .material-bar { bottom: 112px; }
       .bottom-dock {
         flex-wrap: wrap;
         justify-content: center;
@@ -1095,6 +1159,23 @@
     </div>
   </aside>
 
+  <!-- Material Close-Up Inspection Presets -->
+  <div class="hud-panel material-bar" aria-label="Material Close-Up Inspection">
+    <span class="mat-kicker" data-i18n="matInspectLabel">MACRO</span>
+    <button class="mat-btn" id="btn-mat-cloth" data-material="cloth" type="button">
+      <span class="mat-dot" style="background:repeating-linear-gradient(45deg,#3e4652 0 2px,#1e2229 2px 4px);"></span>
+      <span data-i18n="matClothBtn">Oxford Cloth</span>
+    </button>
+    <button class="mat-btn" id="btn-mat-rubber" data-material="rubber" type="button">
+      <span class="mat-dot" style="background:radial-gradient(circle at 35% 35%,#4d5159,#16181c);"></span>
+      <span data-i18n="matRubberBtn">ATV Rubber</span>
+    </button>
+    <button class="mat-btn" id="btn-mat-metal" data-material="metal" type="button">
+      <span class="mat-dot" style="background:linear-gradient(135deg,#dce3ec 0%,#6f7887 48%,#f46a1f 100%);"></span>
+      <span data-i18n="matMetalBtn">CNC Metal</span>
+    </button>
+  </div>
+
   <!-- Bottom Floating Control Dock -->
   <nav class="hud-panel bottom-dock" aria-label="3D Viewport Controls">
     <div class="slider-block">
@@ -1200,9 +1281,13 @@
         edgesBtn: 'CAD Edges',
         driveBtn: 'Forward Drive Spin',
         resetBtn: 'Reset',
+        matInspectLabel: 'MACRO',
+        matClothBtn: 'Oxford Cloth',
+        matRubberBtn: 'ATV Rubber',
+        matMetalBtn: 'CNC Metal',
         modalKicker: 'ENGINEERING ARCHITECTURE',
         modalTitle: '3D Build Tech Stack & Tooling Inspiration',
-        stackThree: 'Studio PBR rendering pipeline with PMREMGenerator + RoomEnvironment reflections, ACES Filmic tone mapping, PCFSoftShadowMap lighting, OrbitControls with damping, beveled CNC ExtrudeGeometry rails with cutouts, and helical 3D TubeGeometry coil springs.',
+        stackThree: 'Studio PBR rendering pipeline with hybrid Poly Haven Studio HDRI + automotive strip-softbox PMREM reflections, Blender AgX filmic tone mapping, 4096px PCFSoftShadowMap, calibrated MeshPhysicalMaterial sheen/anisotropy separation, and 2K Cycles-baked seamless maps.',
         stackCsg: 'Inspires the machined boolean-cutout architecture: weight-relief CNC pockets on the 6061 aluminum X-frame struts, recessed brushless hub motor chambers, chamfered hexagonal battery shell seams, and precision wishbone brackets.',
         stackCad: 'Inspires the CAD hierarchical sub-assembly explorer, toggleable architectural edge-line overlay (EdgesGeometry), translucent X-Ray cutaway inspection mode, and multi-stage axial/radial exploded-view kinematics.'
       },
@@ -1234,9 +1319,13 @@
         edgesBtn: 'CAD 轮廓线',
         driveBtn: '四驱前进演示',
         resetBtn: '重置视角',
+        matInspectLabel: '材质近景',
+        matClothBtn: '牛津布',
+        matRubberBtn: '越野轮胎',
+        matMetalBtn: '阳极金属',
         modalKicker: '三维工程架构说明',
         modalTitle: '3D 构建技术栈与开源工具灵感',
-        stackThree: '基于 Three.js Studio PBR 渲染管线，集成 PMREMGenerator + RoomEnvironment 环境反射、ACES 电影级色调映射、软阴影、阻尼轨道相机、带减重镂空的 ExtrudeGeometry CNC 铝件与三维螺旋 TubeGeometry 弹簧。',
+        stackThree: '基于 Three.js Studio PBR 渲染管线，集成 Poly Haven HDRI 与汽车级条形柔光箱混合 PMREM 环境反射、AgX 电影级色调映射、4096px 软阴影、物理级布料 Sheen 与各向异性金属分离，以及 2K Blender Cycles 烘焙贴图。',
         stackCsg: '借鉴布尔切削加工理念：6061 航空铝 X 型剪刀架减重铣削槽、内嵌式无刷轮毂电机腔体、六边形电池壳体倒角接缝与精密双叉臂安装座。',
         stackCad: '借鉴 CAD 工程查看器范式：分层装配结构树、可开关建筑级 EdgesGeometry 轮廓线、半透明 X 光透视剖切模式，以及多阶段轴向与径向爆炸运动学。'
       }
@@ -1462,10 +1551,12 @@
     ];
 
     const COLORWAYS = {
-      obsidian: { name: 'Obsidian Black', hex: 0x15171c, trim: 0x0d0f13, roughness: 1.0 },
-      olive:    { name: 'Alpine Olive',   hex: 0x3b4936, trim: 0x242d21, roughness: 1.0 },
-      khaki:    { name: 'Desert Khaki',   hex: 0x947f65, trim: 0x62523f, roughness: 1.0 }
+      obsidian: { name: 'Obsidian Black', hex: 0x1d2128, sheenHex: 0x626c7c, trim: 0x14171c, roughness: 1.0 },
+      olive:    { name: 'Alpine Olive',   hex: 0x3f4e3a, sheenHex: 0x829478, trim: 0x252e22, roughness: 1.0 },
+      khaki:    { name: 'Desert Khaki',   hex: 0x9b866a, sheenHex: 0xc2b296, trim: 0x645440, roughness: 1.0 }
     };
+
+    const ASSET_VER = '20261216v4';
 
     // =========================================================================
     // 2. APPLICATION STATE
@@ -1478,6 +1569,7 @@
       targetExplode: 0,
       selectedId: null,
       hoveredId: null,
+      activeMaterialFocus: null,
       isolated: false,
       xray: false,
       showEdges: false,
@@ -1829,56 +1921,131 @@
     renderer.toneMappingExposure = 1.10;
     container.appendChild(renderer.domElement);
 
-    // PMREM Studio Reflections: instant RoomEnvironment fallback upgraded live by Poly Haven CC0 Studio HDRIs
+    // PMREM Studio Reflections: high-contrast automotive strip-softbox rig fused with Poly Haven Studio HDRIs
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     pmremGenerator.compileEquirectangularShader();
-    const roomEnv = new RoomEnvironment();
-    const fallbackEnvRT = pmremGenerator.fromScene(roomEnv, 0.04);
-    roomEnv.dispose();
 
-    let envBrightTex = null;
-    let envDarkTex = null;
-    scene.environment = fallbackEnvRT.texture;
-    scene.environmentIntensity = 1.08;
-    scene.environmentRotation.y = 0.65;
+    const DARK_ENV_INTENSITY = 1.04;
+    const LIGHT_ENV_INTENSITY = 1.08;
+    let darkHdrLoaded = false;
+    let brightHdrLoaded = false;
+
+    function buildHybridStudioEnv(hdrTex, isDark) {
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(isDark ? 0x050608 : 0xdde4ed);
+      const disposables = [];
+
+      // Fuse Poly Haven Studio HDRI as natural surrounding studio wrap (modulated down in Dark Studio so shadows stay gallery-deep)
+      if (hdrTex) {
+        const domeGeo = new THREE.SphereGeometry(28, 32, 16);
+        const domeMat = new THREE.MeshBasicMaterial({
+          map: hdrTex,
+          side: THREE.BackSide,
+          color: isDark ? new THREE.Color(0x262b34) : new THREE.Color(0xffffff),
+          toneMapped: false
+        });
+        const dome = new THREE.Mesh(domeGeo, domeMat);
+        dome.rotation.y = 0.65;
+        envScene.add(dome);
+        disposables.push(domeGeo, domeMat);
+      }
+
+      // Helper: crisp HDR emissive automotive strip softboxes (energy > 1.0 gives metallic CNC chamfers gleaming studio ribbons!)
+      function addSoftbox(w, h, pos, rgb, lookAtOrigin = true) {
+        const geo = new THREE.PlaneGeometry(w, h);
+        const col = new THREE.Color().setRGB(rgb[0], rgb[1], rgb[2]);
+        const mat = new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, toneMapped: false });
+        const panel = new THREE.Mesh(geo, mat);
+        panel.position.set(pos[0], pos[1], pos[2]);
+        if (lookAtOrigin) {
+          panel.lookAt(0, 0, 0);
+        } else {
+          panel.rotation.x = Math.PI / 2;
+        }
+        envScene.add(panel);
+        disposables.push(geo, mat);
+      }
+
+      if (isDark) {
+        // Pitch-black gallery floor bounce card so satin-black anodized undersides stay obsidian while bevels flash bright silver-graphite
+        addSoftbox(28, 28, [0, -4.8, 0], [0.02, 0.025, 0.032], false);
+        // 1. Narrow Overhead Automotive Strip Softbox (razor-sharp metallic edge ribbon)
+        addSoftbox(14.0, 1.5, [0.0, 9.6, 0.4], [11.0, 11.5, 12.4], false);
+        // 2. Front-Right 45° Primary Key Softbox (luminous highlight on CNC chamfers, orange X-bars & rim)
+        addSoftbox(4.4, 2.8, [7.4, 5.2, 7.6], [8.6, 8.3, 8.0], true);
+        // 3. Rear-Left Cool Rim Strip Softbox (crisp silhouette & bevel edge separation)
+        addSoftbox(8.5, 1.4, [-7.6, 4.9, -6.8], [6.8, 8.2, 10.6], true);
+        // 4. Rear-Right Grazing Kicker Strip (separates rear CNC corner post & rakes rear Oxford weave)
+        addSoftbox(4.8, 1.6, [6.9, 3.8, -7.2], [4.6, 4.9, 5.5], true);
+        // 5. Front-Left Subtle Fill Strip (gentle shadow definition without washing out satin-black metal)
+        addSoftbox(3.8, 1.6, [-7.4, 3.1, 6.8], [1.6, 1.8, 2.2], true);
+      } else {
+        // Alpine Light Studio: bright cyclorama + crisp contrast strip softboxes so brushed metals keep dramatic specular ribbons
+        addSoftbox(26, 26, [0, -4.8, 0], [0.35, 0.38, 0.42], false);
+        addSoftbox(13.0, 2.8, [0.0, 9.5, 0.3], [5.8, 6.0, 6.4], false);
+        addSoftbox(5.8, 4.4, [7.2, 5.2, 7.6], [4.8, 4.6, 4.4], true);
+        addSoftbox(8.5, 2.4, [-7.5, 4.8, -6.8], [3.8, 4.4, 5.4], true);
+        // Subtle dark studio negative-fill flag on side horizon for authentic metallic reflection contrast
+        addSoftbox(10.0, 3.0, [9.2, 1.2, -1.5], [0.16, 0.18, 0.22], true);
+      }
+
+      const rt = pmremGenerator.fromScene(envScene, isDark ? 0.014 : 0.022);
+      for (const d of disposables) d.dispose();
+      return rt;
+    }
+
+    let envBrightRT = buildHybridStudioEnv(null, false);
+    let envDarkRT = buildHybridStudioEnv(null, true);
+    let envBrightTex = envBrightRT.texture;
+    let envDarkTex = envDarkRT.texture;
+
+    function applyEnvironment() {
+      const isDark = state.theme === 'dark';
+      scene.environment = isDark ? envDarkTex : envBrightTex;
+      scene.environmentIntensity = isDark ? DARK_ENV_INTENSITY : LIGHT_ENV_INTENSITY;
+    }
+    scene.environmentRotation.y = 0.0;
+    applyEnvironment();
 
     const rgbeLoader = new RGBELoader();
-    rgbeLoader.load('./korva-3d-assets/env/studio_bright_1k.hdr', (hdr) => {
+    rgbeLoader.load(`./korva-3d-assets/env/studio_bright_1k.hdr?v=${ASSET_VER}`, (hdr) => {
       hdr.mapping = THREE.EquirectangularReflectionMapping;
-      envBrightTex = pmremGenerator.fromEquirectangular(hdr).texture;
+      const nextRT = buildHybridStudioEnv(hdr, false);
       hdr.dispose();
-      if (state.theme === 'light') {
-        scene.environment = envBrightTex;
-        scene.environmentIntensity = 1.12;
-      }
+      envBrightRT.dispose();
+      envBrightRT = nextRT;
+      envBrightTex = envBrightRT.texture;
+      brightHdrLoaded = true;
+      applyEnvironment();
     }, undefined, () => {});
 
-    rgbeLoader.load('./korva-3d-assets/env/studio_dark_1k.hdr', (hdr) => {
+    rgbeLoader.load(`./korva-3d-assets/env/studio_dark_1k.hdr?v=${ASSET_VER}`, (hdr) => {
       hdr.mapping = THREE.EquirectangularReflectionMapping;
-      envDarkTex = pmremGenerator.fromEquirectangular(hdr).texture;
+      const nextRT = buildHybridStudioEnv(hdr, true);
       hdr.dispose();
-      if (state.theme === 'dark') {
-        scene.environment = envDarkTex;
-        scene.environmentIntensity = 0.92;
-      }
+      envDarkRT.dispose();
+      envDarkRT = nextRT;
+      envDarkTex = envDarkRT.texture;
+      darkHdrLoaded = true;
+      applyEnvironment();
     }, undefined, () => {});
 
-    // Smooth OrbitControls
+    // Smooth OrbitControls (minDistance lowered to 0.28m for razor-sharp material macro inspection)
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
-    controls.minDistance = 0.55;
+    controls.minDistance = 0.28;
     controls.maxDistance = 5.4;
     controls.maxPolarAngle = Math.PI * 0.492;
     controls.target.copy(DEFAULT_TARGET);
     controls.update();
 
-    // Studio Lighting Rig (hybrid HDRI IBL + crisp key/rim directional softbox lights)
-    const hemiLight = new THREE.HemisphereLight(0xf8fbff, 0xcad3df, 0.55);
+    // Studio Lighting Rig (hybrid HDRI + strip-softbox IBL + 4-point automotive directional softbox lights)
+    const hemiLight = new THREE.HemisphereLight(0xf8fbff, 0xcad3df, 0.54);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfffdf9, 1.95);
-    keyLight.position.set(2.5, 4.4, 2.7);
+    const keyLight = new THREE.DirectionalLight(0xfffdf9, 2.05);
+    keyLight.position.set(2.6, 4.3, 2.8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(4096, 4096);
     keyLight.shadow.camera.near = 0.5;
@@ -1892,13 +2059,18 @@
     keyLight.shadow.normalBias = 0.012;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xdcebff, 1.15);
-    rimLight.position.set(-2.6, 2.4, -2.2);
+    const rimLight = new THREE.DirectionalLight(0xdcebff, 1.25);
+    rimLight.position.set(-2.7, 2.5, -2.3);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xfff4ea, 0.45);
-    fillLight.position.set(-1.6, 1.3, 2.1);
+    const fillLight = new THREE.DirectionalLight(0xfff4ea, 0.48);
+    fillLight.position.set(-1.8, 1.4, 2.2);
     scene.add(fillLight);
+
+    // Grazing rear-right edge rim light: catches CNC bevel highlights & rakes rear 1680D Oxford weave relief
+    const edgeRimLight = new THREE.DirectionalLight(0xf2f7ff, 0.65);
+    edgeRimLight.position.set(2.4, 1.5, -2.5);
+    scene.add(edgeRimLight);
 
     // Studio Floor
     const floorTexLight = createStudioFloorTexture(false);
@@ -1933,152 +2105,207 @@
     const knurlBump = createKnurlBumpTexture();
 
     const texLoader = new THREE.TextureLoader();
-    const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
-    function loadPbrMap(path, rx = 2, ry = 2, isColor = false) {
-      const t = texLoader.load(path);
-      t.wrapS = THREE.RepeatWrapping;
-      t.wrapT = THREE.RepeatWrapping;
-      t.repeat.set(rx, ry);
-      t.anisotropy = maxAniso;
-      t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-      return t;
+    const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
+    const matCloneRegistry = new WeakMap();
+    function registerMaterialClone(baseMat, cloneMat) {
+      let list = matCloneRegistry.get(baseMat);
+      if (!list) {
+        list = [baseMat];
+        matCloneRegistry.set(baseMat, list);
+      }
+      list.push(cloneMat);
+    }
+    function getMaterialFamily(baseMat) {
+      return matCloneRegistry.get(baseMat) || [baseMat];
     }
 
-    const pbr = {
-      ballisticAlb: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_albedo.png', 3.4, 3.4, true),
-      ballisticNor: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_nor_gl.png', 4.4, 4.4),
-      ballisticRgh: loadPbrMap('./korva-3d-assets/textures/ballistic_1680d_rough.png', 4.4, 4.4),
-      orangeAlb:    loadPbrMap('./korva-3d-assets/textures/anodized_orange_albedo.png', 2.2, 2.2, true),
-      cncObsAlb:    loadPbrMap('./korva-3d-assets/textures/cnc_obsidian_albedo.png', 2.4, 2.4, true),
-      cncNor:       loadPbrMap('./korva-3d-assets/textures/cnc_anodized_nor_gl.png', 2.4, 2.4),
-      cncRgh:       loadPbrMap('./korva-3d-assets/textures/cnc_anodized_rough.png', 2.4, 2.4),
-      metalNor:     loadPbrMap('./korva-3d-assets/textures/metal_plate_nor_gl.jpg', 2.4, 2.4),
-      metalRgh:     loadPbrMap('./korva-3d-assets/textures/metal_plate_rough.jpg', 2.4, 2.4),
-      leatherNor:   loadPbrMap('./korva-3d-assets/textures/seat_leather_nor_gl.jpg', 2.4, 2.4),
-      leatherRgh:   loadPbrMap('./korva-3d-assets/textures/seat_leather_rough.jpg', 2.4, 2.4),
-      rubberAlb:    loadPbrMap('./korva-3d-assets/textures/atv_rubber_albedo.png', 2.6, 2.6, true),
-      rubberNor:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_nor_gl.jpg', 2.6, 2.6),
-      rubberRgh:    loadPbrMap('./korva-3d-assets/textures/tire_rubber_rough.jpg', 2.6, 2.6)
-    };
+    let pbrTotalCount = 0;
+    let pbrLoadedCount = 0;
 
+    // Deferred PBR loader: attaches maps ONLY after image decode completes so WebGL never flashes pitch-black/glossy-0 placeholders!
+    function loadPbrDeferred(path, rx, ry, isColor, bindings, extraConfig = null) {
+      pbrTotalCount++;
+      const sep = path.includes('?') ? '&' : '?';
+      texLoader.load(`${path}${sep}v=${ASSET_VER}`, (t) => {
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(rx, ry);
+        t.anisotropy = maxAniso;
+        t.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        if (extraConfig) extraConfig(t);
+        t.needsUpdate = true;
+
+        for (const b of bindings) {
+          let useTex = t;
+          if (b.cloneConfig) {
+            useTex = t.clone();
+            useTex.wrapS = THREE.RepeatWrapping;
+            useTex.wrapT = THREE.RepeatWrapping;
+            useTex.anisotropy = maxAniso;
+            useTex.colorSpace = t.colorSpace;
+            b.cloneConfig(useTex);
+            useTex.needsUpdate = true;
+          }
+          for (const m of getMaterialFamily(b.mat)) {
+            m[b.prop] = useTex;
+            if (b.colorHex !== undefined) m.color.setHex(b.colorHex);
+            if (b.roughness !== undefined) m.roughness = b.roughness;
+            m.needsUpdate = true;
+          }
+        }
+        pbrLoadedCount++;
+      });
+    }
+
+    // Safe physical fallback scalars active on Frame 0 before async WebP/JPG decode completes (zero wet-black flash!)
     const mats = {
+      // Satin-Black Anodized 6061 Aluminum: deep satin-black body with gleaming metallic bevel F0 (NO plastic clearcoat!)
       cncDarkAlu: new THREE.MeshPhysicalMaterial({
-        color: 0x4e545e,
-        map: pbr.cncObsAlb,
-        metalness: 0.84,
-        roughness: 1.02,
-        clearcoat: 0.28,
-        clearcoatRoughness: 0.26,
-        normalMap: pbr.metalNor,
-        normalScale: new THREE.Vector2(0.22, 0.22),
-        roughnessMap: pbr.cncRgh
+        color: 0x383e48,
+        metalness: 0.92,
+        roughness: 0.30,
+        anisotropy: 0.62,
+        anisotropyRotation: 0,
+        clearcoat: 0.0,
+        normalScale: new THREE.Vector2(0.45, 0.45),
+        envMapIntensity: 1.58
       }),
+      // Vertical Brushed Satin-Black Anodized Extruded Steering Column Shaft (vertical grain & anisotropy, zero horizontal rings!)
+      cncMastAlu: new THREE.MeshPhysicalMaterial({
+        color: 0x323842,
+        metalness: 0.92,
+        roughness: 0.28,
+        anisotropy: 0.56,
+        anisotropyRotation: Math.PI / 2,
+        clearcoat: 0.0,
+        normalScale: new THREE.Vector2(0.18, 0.18),
+        envMapIntensity: 1.52
+      }),
+      // Machined Dark-Titanium CNC Brackets & Corner Gussets
       cncSlateAlu: new THREE.MeshPhysicalMaterial({
-        color: 0x626a76,
-        map: pbr.cncObsAlb,
-        metalness: 0.82,
-        roughness: 1.0,
-        clearcoat: 0.22,
-        clearcoatRoughness: 0.28,
-        normalMap: pbr.cncNor,
-        normalScale: new THREE.Vector2(0.28, 0.28),
-        roughnessMap: pbr.cncRgh
+        color: 0x454c58,
+        metalness: 0.94,
+        roughness: 0.28,
+        anisotropy: 0.68,
+        anisotropyRotation: 0,
+        clearcoat: 0.0,
+        normalScale: new THREE.Vector2(0.44, 0.44),
+        envMapIntensity: 1.68
       }),
+      // Under-Chassis Heavy Brushed Gunmetal Carbon Steel
       carbonSteel: new THREE.MeshPhysicalMaterial({
-        color: 0x12151a,
-        metalness: 0.74,
-        roughness: 0.88,
-        normalMap: pbr.metalNor,
-        normalScale: new THREE.Vector2(0.22, 0.22),
-        roughnessMap: pbr.metalRgh
+        color: 0x303640,
+        metalness: 0.88,
+        roughness: 0.34,
+        anisotropy: 0.48,
+        clearcoat: 0.0,
+        normalScale: new THREE.Vector2(0.38, 0.38),
+        envMapIntensity: 1.45
       }),
+      // Blaze-Orange Anodized 6061 Aluminum: rich fiery copper-orange metallic specular (NO pale peach washout!)
       orangeAnodized: new THREE.MeshPhysicalMaterial({
-        color: 0xf24b0a,
-        map: pbr.orangeAlb,
-        metalness: 0.84,
-        roughness: 0.96,
-        anisotropy: 0.55,
-        clearcoat: 0.38,
-        clearcoatRoughness: 0.18,
-        normalMap: pbr.cncNor,
-        normalScale: new THREE.Vector2(0.26, 0.26),
-        roughnessMap: pbr.cncRgh
+        color: 0xd9581a,
+        metalness: 0.92,
+        roughness: 0.28,
+        anisotropy: 0.78,
+        anisotropyRotation: 0,
+        clearcoat: 0.0,
+        normalScale: new THREE.Vector2(0.44, 0.44),
+        envMapIntensity: 1.56
       }),
+      // Powder-Coated Coil Springs (distinct glossy enamel contrast vs brushed anodized metal)
       orangeSpring: new THREE.MeshPhysicalMaterial({
-        color: 0xe64608,
-        metalness: 0.46,
+        color: 0xf25614,
+        metalness: 0.48,
         roughness: 0.22,
-        clearcoat: 0.84,
-        clearcoatRoughness: 0.11
+        clearcoat: 0.82,
+        clearcoatRoughness: 0.12,
+        envMapIntensity: 1.45
       }),
-      stainless: new THREE.MeshStandardMaterial({
-        color: 0xd8dfe8,
-        metalness: 0.95,
-        roughness: 0.20
+      // Brushed 304 Stainless Hex Bolts, Pivots & Brake Rotors (high-contrast bright hardware anchor)
+      stainless: new THREE.MeshPhysicalMaterial({
+        color: 0xe8eef5,
+        metalness: 1.0,
+        roughness: 0.20,
+        anisotropy: 0.35,
+        envMapIntensity: 1.75
       }),
-      chromePiston: new THREE.MeshStandardMaterial({
+      chromePiston: new THREE.MeshPhysicalMaterial({
         color: 0xf4f8fc,
-        metalness: 0.98,
-        roughness: 0.05
+        metalness: 1.0,
+        roughness: 0.06,
+        envMapIntensity: 1.85
       }),
       nylonBushing: new THREE.MeshStandardMaterial({
-        color: 0x101216,
-        metalness: 0.05,
-        roughness: 0.84
+        color: 0x16191f,
+        metalness: 0.0,
+        roughness: 0.86,
+        envMapIntensity: 0.50
       }),
       tpuArmor: new THREE.MeshStandardMaterial({
-        color: 0x14171c,
-        metalness: 0.06,
-        roughness: 0.76
+        color: 0x1a1e24,
+        metalness: 0.0,
+        roughness: 0.78,
+        envMapIntensity: 0.58
       }),
+      // Tailored Matte Leatherette Seat Cushion
       seatPad: new THREE.MeshPhysicalMaterial({
-        color: 0x13161c,
-        metalness: 0.02,
-        roughness: 0.88,
-        clearcoat: 0.03,
-        clearcoatRoughness: 0.58,
-        sheen: 0.18,
-        sheenRoughness: 0.86,
-        sheenColor: new THREE.Color(0x232933),
-        normalMap: pbr.leatherNor,
-        normalScale: new THREE.Vector2(0.65, 0.65)
+        color: 0x1e2228,
+        metalness: 0.0,
+        roughness: 0.72,
+        clearcoat: 0.08,
+        clearcoatRoughness: 0.45,
+        sheen: 0.0,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        envMapIntensity: 0.75
       }),
+      // 1680D Ballistic Oxford Cloth: tight authentic 2x2 Cordura weave, velvet grazing sheen, suppressed dielectric glare, zero metal
       basketFabric: new THREE.MeshPhysicalMaterial({
         color: COLORWAYS.obsidian.hex,
-        map: pbr.ballisticAlb,
         metalness: 0.0,
-        roughness: 1.0,
-        sheen: 0.42,
-        sheenRoughness: 0.80,
-        sheenColor: new THREE.Color(0x2e3540),
-        normalMap: pbr.ballisticNor,
-        normalScale: new THREE.Vector2(0.85, 0.85),
-        roughnessMap: pbr.ballisticRgh,
+        roughness: 0.90,
+        clearcoat: 0.0,
+        specularIntensity: 0.16,
+        ior: 1.45,
+        sheen: 0.78,
+        sheenRoughness: 0.58,
+        sheenColor: new THREE.Color(COLORWAYS.obsidian.sheenHex),
+        normalScale: new THREE.Vector2(0.88, 0.88),
+        envMapIntensity: 0.48,
         side: THREE.DoubleSide
       }),
-      basketTrim: new THREE.MeshStandardMaterial({
+      // Woven Ballistic Nylon Webbing Straps & Seam Trim
+      basketTrim: new THREE.MeshPhysicalMaterial({
         color: COLORWAYS.obsidian.trim,
-        metalness: 0.05,
-        roughness: 0.84
+        metalness: 0.0,
+        roughness: 0.92,
+        clearcoat: 0.0,
+        specularIntensity: 0.16,
+        sheen: 0.60,
+        sheenRoughness: 0.65,
+        sheenColor: new THREE.Color(0x4c5462),
+        normalScale: new THREE.Vector2(0.62, 0.62),
+        envMapIntensity: 0.45
       }),
+      // Vulcanized Off-Road ATV Tire Rubber: dry matte micro-pebble, dusty charcoal crown vs jet-black groove AO, zero sheen/clearcoat
       tireRubber: new THREE.MeshPhysicalMaterial({
-        color: 0x4c5058,
-        map: pbr.rubberAlb,
-        metalness: 0.04,
-        roughness: 0.88,
-        sheen: 0.14,
-        sheenRoughness: 0.86,
-        sheenColor: new THREE.Color(0x2d323a),
-        normalMap: pbr.rubberNor,
-        normalScale: new THREE.Vector2(0.72, 0.72),
-        roughnessMap: pbr.rubberRgh
+        color: 0x26292e,
+        metalness: 0.0,
+        clearcoat: 0.0,
+        sheen: 0.0,
+        specularIntensity: 0.28,
+        ior: 1.48,
+        roughness: 0.92,
+        normalScale: new THREE.Vector2(0.75, 0.75),
+        envMapIntensity: 0.52
       }),
       gripRubber: new THREE.MeshStandardMaterial({
-        color: 0x181b20,
-        metalness: 0.04,
-        roughness: 0.86,
+        color: 0x1c2026,
+        metalness: 0.0,
+        roughness: 0.88,
         bumpMap: knurlBump,
-        bumpScale: 0.0055
+        bumpScale: 0.0055,
+        envMapIntensity: 0.52
       }),
       copperCoil: new THREE.MeshStandardMaterial({
         color: 0xc86728,
@@ -2132,6 +2359,73 @@
         roughness: 0.25
       })
     };
+
+    // Kick off fast compressed 2K WebP + JPG PBR map loading (deferred attach on decode -> zero glossy-black placeholder flash!)
+    const verticalMastRot = (tex) => {
+      tex.center.set(0.5, 0.5);
+      tex.rotation = Math.PI / 2;
+      tex.repeat.set(1.2, 2.2);
+    };
+
+    // 1680D Ballistic Oxford Cloth (matched 3.2x3.2 across all 3 maps)
+    loadPbrDeferred('./korva-3d-assets/textures/ballistic_1680d_albedo.webp', 3.2, 3.2, true, [
+      { mat: mats.basketFabric, prop: 'map' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/ballistic_1680d_nor_gl.webp', 3.2, 3.2, false, [
+      { mat: mats.basketFabric, prop: 'normalMap' },
+      { mat: mats.basketTrim, prop: 'normalMap' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/ballistic_1680d_rough.webp', 3.2, 3.2, false, [
+      { mat: mats.basketFabric, prop: 'roughnessMap', roughness: 1.0 }
+    ]);
+
+    // Vulcanized Off-Road ATV Tire Rubber (matched 2.0x2.0 across all 3 maps)
+    loadPbrDeferred('./korva-3d-assets/textures/atv_rubber_albedo.webp', 2.0, 2.0, true, [
+      { mat: mats.tireRubber, prop: 'map', colorHex: 0xc2c6cc }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/atv_rubber_nor_gl.webp', 2.0, 2.0, false, [
+      { mat: mats.tireRubber, prop: 'normalMap' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/atv_rubber_rough.webp', 2.0, 2.0, false, [
+      { mat: mats.tireRubber, prop: 'roughnessMap', roughness: 1.0 }
+    ]);
+
+    // Machined Satin-Black & Blaze-Orange Anodized 6061 Aluminum (2.0x2.0; vertical 90° rotated variant for steering mast!)
+    loadPbrDeferred('./korva-3d-assets/textures/cnc_obsidian_albedo.webp', 2.0, 2.0, true, [
+      { mat: mats.cncDarkAlu, prop: 'map', colorHex: 0x767e8b },
+      { mat: mats.cncMastAlu, prop: 'map', colorHex: 0x6a7280, cloneConfig: verticalMastRot },
+      { mat: mats.cncSlateAlu, prop: 'map', colorHex: 0x8d96a4 },
+      { mat: mats.carbonSteel, prop: 'map', colorHex: 0x6c7482 }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/cnc_obsidian_nor_gl.webp', 2.0, 2.0, false, [
+      { mat: mats.cncDarkAlu, prop: 'normalMap' },
+      { mat: mats.cncMastAlu, prop: 'normalMap', cloneConfig: verticalMastRot },
+      { mat: mats.carbonSteel, prop: 'normalMap' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/cnc_obsidian_rough.webp', 2.0, 2.0, false, [
+      { mat: mats.cncDarkAlu, prop: 'roughnessMap', roughness: 1.0 },
+      { mat: mats.cncMastAlu, prop: 'roughnessMap', roughness: 1.0, cloneConfig: verticalMastRot },
+      { mat: mats.carbonSteel, prop: 'roughnessMap', roughness: 1.0 }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/anodized_orange_albedo.webp', 2.0, 2.0, true, [
+      { mat: mats.orangeAnodized, prop: 'map', colorHex: 0xffa668 }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/cnc_anodized_nor_gl.webp', 2.0, 2.0, false, [
+      { mat: mats.orangeAnodized, prop: 'normalMap' },
+      { mat: mats.cncSlateAlu, prop: 'normalMap' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/cnc_anodized_rough.webp', 2.0, 2.0, false, [
+      { mat: mats.orangeAnodized, prop: 'roughnessMap', roughness: 1.0 },
+      { mat: mats.cncSlateAlu, prop: 'roughnessMap', roughness: 1.0 }
+    ]);
+
+    // Tailored Matte Leatherette Seat Cushion
+    loadPbrDeferred('./korva-3d-assets/textures/seat_leather_nor_gl.jpg', 2.4, 2.4, false, [
+      { mat: mats.seatPad, prop: 'normalMap' }
+    ]);
+    loadPbrDeferred('./korva-3d-assets/textures/seat_leather_rough.jpg', 2.4, 2.4, false, [
+      { mat: mats.seatPad, prop: 'roughnessMap', roughness: 0.72 }
+    ]);
 
     // Edge overlay line material (toggled via CAD Edges button)
     const cadEdgeMat = new THREE.LineBasicMaterial({
@@ -2682,8 +2976,8 @@
       colGroup.rotation.x = -0.09; // crisp slight tilt matching gt3-4wd-angle-side.jpg
       g.add(colGroup);
 
-      // Lower stout matte-black outer telescoping column
-      const outerMast = new THREE.Mesh(new THREE.CylinderGeometry(0.0185, 0.0205, 0.39, 24), mats.cncDarkAlu);
+      // Lower stout matte-black outer telescoping column (vertical brushed orientation)
+      const outerMast = new THREE.Mesh(new THREE.CylinderGeometry(0.0185, 0.0205, 0.39, 24), mats.cncMastAlu);
       outerMast.position.set(0, 0.195, 0);
       tagMesh(outerMast, 'handlebar', { addEdges: true, edgeAngle: 40 });
       colGroup.add(outerMast);
@@ -2700,8 +2994,8 @@
       tagMesh(clampBolt, 'handlebar', { castShadow: false });
       colGroup.add(clampBolt);
 
-      // Upper inner matte-black telescoping column
-      const innerMast = new THREE.Mesh(new THREE.CylinderGeometry(0.0152, 0.0158, 0.36, 24), mats.cncDarkAlu);
+      // Upper inner matte-black telescoping column (vertical brushed orientation)
+      const innerMast = new THREE.Mesh(new THREE.CylinderGeometry(0.0152, 0.0158, 0.36, 24), mats.cncMastAlu);
       innerMast.position.set(0, 0.565, 0);
       tagMesh(innerMast, 'handlebar');
       colGroup.add(innerMast);
@@ -3346,8 +3640,10 @@
     // =========================================================================
     // 6B. HYDRATE BLENDER 5.2 BEVELED UV-MAPPED HERO MESHES (GLB)
     // =========================================================================
+    let heroHydrated = false;
+    let loadedHeroCount = 0;
     const gltfLoader = new GLTFLoader();
-    gltfLoader.load('./korva-3d-assets/models/korva_hero_parts.glb', (gltf) => {
+    gltfLoader.load(`./korva-3d-assets/models/korva_hero_parts.glb?v=${ASSET_VER}`, (gltf) => {
       const heroGeoByName = {};
       gltf.scene.traverse((node) => {
         if (node.isMesh && node.geometry) {
@@ -3377,6 +3673,7 @@
         if (geo.attributes && geo.attributes.color) {
           useMat = swap.mat.clone();
           useMat.vertexColors = true;
+          registerMaterialClone(swap.mat, useMat);
           if (swap.mat === mats.basketFabric) colorwayFabricMats.push(useMat);
         }
 
@@ -3385,8 +3682,10 @@
         heroMesh.rotation.copy(swap.rot);
         tagMesh(heroMesh, swap.partId, swap.opts);
         swap.parent.add(heroMesh);
+        loadedHeroCount++;
       }
 
+      heroHydrated = true;
       updateVisualMaterials();
     }, undefined, () => {
       // Offline fallback: procedural meshes remain active seamlessly
@@ -3546,6 +3845,7 @@
 
     function selectPart(id, fly = true) {
       state.selectedId = id;
+      setActiveMaterialPreset(null);
       renderSpecDrawer(id);
       updateVisualMaterials();
 
@@ -3588,7 +3888,66 @@
 
     function resetView(clearSel = true) {
       if (clearSel) clearSelection();
+      setActiveMaterialPreset(null);
       flyCameraTo(DEFAULT_CAM_POS, DEFAULT_TARGET, 760);
+    }
+
+    // One-Click Material Close-Up Inspection Presets (Oxford Cloth / ATV Rubber / CNC Metal)
+    const MATERIAL_PRESETS = {
+      cloth: {
+        pos: new THREE.Vector3(0.32, 0.55, -0.80),
+        target: new THREE.Vector3(0.05, 0.42, -0.37)
+      },
+      rubber: {
+        pos: new THREE.Vector3(0.66, 0.24, 0.65),
+        target: new THREE.Vector3(0.33, 0.155, 0.345)
+      },
+      metal: {
+        pos: new THREE.Vector3(0.66, 0.48, 0.45),
+        target: new THREE.Vector3(0.24, 0.40, 0.20)
+      }
+    };
+
+    function setActiveMaterialPreset(name) {
+      state.activeMaterialFocus = name || null;
+      document.querySelectorAll('.mat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.material === state.activeMaterialFocus);
+      });
+    }
+
+    function setPinsVisible(visible) {
+      state.showPins = Boolean(visible);
+      document.getElementById('btn-pins').classList.toggle('active', state.showPins);
+      pinsLayerEl.classList.toggle('hidden', !state.showPins);
+    }
+
+    function focusMaterial(name, opts = {}) {
+      const key = String(name || '').toLowerCase();
+      const preset = MATERIAL_PRESETS[key];
+      if (!preset) {
+        resetView(true);
+        return false;
+      }
+      const { instant = false, hidePins = false } = opts;
+      clearSelection();
+      if (state.xray) {
+        state.xray = false;
+        document.getElementById('btn-xray').classList.remove('active');
+        updateVisualMaterials();
+      }
+      setExplodeTarget(0, true);
+      setActiveMaterialPreset(key);
+      if (hidePins) setPinsVisible(false);
+
+      if (instant) {
+        state.cameraAnim = null;
+        camera.position.copy(preset.pos);
+        controls.target.copy(preset.target);
+        controls.update();
+      } else {
+        flyCameraTo(preset.pos, preset.target, 720);
+      }
+      return true;
     }
 
     function setExplodeTarget(val01, instant = false) {
@@ -3607,7 +3966,10 @@
       state.colorway = key;
       for (const fm of colorwayFabricMats) {
         fm.color.setHex(cw.hex);
-        fm.roughness = fm.roughnessMap ? 1.0 : cw.roughness;
+        if (fm.sheenColor && cw.sheenHex !== undefined) {
+          fm.sheenColor.setHex(cw.sheenHex);
+        }
+        fm.roughness = fm.roughnessMap ? 1.0 : 0.90;
       }
       mats.basketTrim.color.setHex(cw.trim);
       document.querySelectorAll('.swatch-btn').forEach(b => {
@@ -3619,21 +3981,22 @@
       state.theme = mode;
       const isDark = mode === 'dark';
       document.documentElement.setAttribute('data-theme', mode);
-      const bgHex = isDark ? 0x13171b : 0xedf1f5;
+      const bgHex = isDark ? 0x0e1115 : 0xedf1f5;
       scene.background.setHex(bgHex);
       scene.fog.color.setHex(bgHex);
       floorMat.map = isDark ? floorTexDark : floorTexLight;
+      floorMat.color.setHex(isDark ? 0x626a76 : 0xffffff);
       floorMat.needsUpdate = true;
-      outerFloorMat.color.setHex(isDark ? 0x13171b : 0xe8edf3);
-      scene.environment = isDark ? (envDarkTex || fallbackEnvRT.texture) : (envBrightTex || fallbackEnvRT.texture);
-      scene.environmentIntensity = isDark ? 0.82 : 1.06;
-      renderer.toneMappingExposure = isDark ? 1.04 : 1.08;
-      hemiLight.color.setHex(isDark ? 0x455060 : 0xf8fbff);
-      hemiLight.groundColor.setHex(isDark ? 0x101318 : 0xcad3df);
-      hemiLight.intensity = isDark ? 0.24 : 0.52;
-      keyLight.intensity = isDark ? 2.35 : 1.95;
-      rimLight.intensity = isDark ? 1.65 : 1.15;
-      fillLight.intensity = isDark ? 0.32 : 0.45;
+      outerFloorMat.color.setHex(isDark ? 0x0e1115 : 0xe8edf3);
+      applyEnvironment();
+      renderer.toneMappingExposure = isDark ? 1.05 : 1.08;
+      hemiLight.color.setHex(isDark ? 0x455064 : 0xf8fbff);
+      hemiLight.groundColor.setHex(isDark ? 0x0a0d11 : 0xcad3df);
+      hemiLight.intensity = isDark ? 0.18 : 0.54;
+      keyLight.intensity = isDark ? 2.45 : 2.05;
+      rimLight.intensity = isDark ? 1.95 : 1.25;
+      fillLight.intensity = isDark ? 0.45 : 0.48;
+      edgeRimLight.intensity = isDark ? 1.05 : 0.55;
       mats.ledLens.emissiveIntensity = isDark ? 2.8 : 1.4;
       cadEdgeMat.color.setHex(isDark ? 0x38bdf8 : 0x0f172a);
       cadEdgeMat.opacity = isDark ? 0.48 : 0.36;
@@ -3738,6 +4101,17 @@
 
     document.querySelectorAll('.swatch-btn').forEach(btn => {
       btn.addEventListener('click', () => setColorway(btn.dataset.colorway));
+    });
+
+    document.querySelectorAll('.mat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.material;
+        if (state.activeMaterialFocus === key) {
+          resetView(true);
+        } else {
+          focusMaterial(key, { instant: false, hidePins: false });
+        }
+      });
     });
 
     document.getElementById('btn-collapse-parts').addEventListener('click', () => {
@@ -3894,11 +4268,21 @@
       updateProjectedPins();
     }
 
-    // Initialize UI & Start Render Loop (default Dark Studio matching gt3-4wd-black.jpg; ?theme=light overrides)
+    // Initialize UI & Start Render Loop (default Dark Studio matching gt3-4wd-black.jpg; ?theme=light & ?focus=cloth|rubber|metal supported)
     buildHudElements();
     applyTranslations();
-    const urlTheme = new URLSearchParams(window.location.search).get('theme');
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlTheme = urlParams.get('theme');
     setTheme(urlTheme === 'light' ? 'light' : 'dark');
+    if (urlParams.get('pins') === '0') setPinsVisible(false);
+    const urlExplode = urlParams.get('explode');
+    if (urlExplode !== null && !Number.isNaN(Number(urlExplode))) {
+      setExplodeTarget(Number(urlExplode), true);
+    }
+    const urlFocus = urlParams.get('focus');
+    if (urlFocus && MATERIAL_PRESETS[urlFocus.toLowerCase()]) {
+      focusMaterial(urlFocus.toLowerCase(), { instant: true, hidePins: true });
+    }
     requestAnimationFrame(animate);
 
     // Dismiss Loader cleanly after first rendered frame
@@ -3913,9 +4297,15 @@
     window.__KORVA_3D__ = {
       setExplode: (v) => setExplodeTarget(v, true),
       selectPart: (id) => selectPart(id, true),
+      focusMaterial: (name, opts) => focusMaterial(name, opts),
       setTheme,
       setColorway,
+      setPinsVisible,
       getState: () => ({ ...state }),
+      isHydrated: () => heroHydrated,
+      getLoadedHeroCount: () => loadedHeroCount,
+      pbrStatus: () => ({ loaded: pbrLoadedCount, total: pbrTotalCount }),
+      envStatus: () => ({ darkHdrLoaded, brightHdrLoaded }),
       assemblyCount: Object.keys(assemblies).length,
       meshCount: allTaggedMeshes.length
     };
